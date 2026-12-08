@@ -1,4 +1,4 @@
-# UAS-Optimasi
+# UAS Teknik Optimasi
 ## Optimasi Penugasan Armada serta Penjadwalan Penggantian dan Pengisian Baterai EV
 
 **Kelompok 12 | Skenario 2**
