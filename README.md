@@ -1,160 +1,89 @@
-# UAS Teknik Optimasi
+# UAS Teknik Optimasi — Kelompok 12
+
 ## Optimasi Penugasan Armada serta Penjadwalan Penggantian dan Pengisian Baterai EV
 
-**Kelompok 12 | Skenario 2**
+**Skenario 2: Lonjakan Tarif Listrik dan Harga Suku Cadang**
 
-### 1. Deskripsi Proyek
+Program Studi S1 Sains Data, FMIPA, Universitas Negeri Surabaya (2026)
 
-Proyek ini membahas optimasi strategi pengisian daya (*battery charging*) dan penggantian baterai (*battery replacement*) pada kendaraan listrik (*Electric Vehicle/EV*) menggunakan metode **Integer Linear Programming (ILP)**.
-
-Proyek ini menggunakan dataset `Data_4` sesuai pembagian tugas Ujian Akhir Semester (UAS) untuk Kelompok 12. Skenario eksperimen yang diterapkan adalah **Skenario 2: Lonjakan Tarif Listrik dan Harga Suku Cadang**.
-
-Model optimasi dikembangkan menggunakan bahasa pemrograman Python dengan pustaka PuLP dan solver CBC. Model bertujuan meminimalkan total biaya operasional dengan mempertimbangkan biaya pengisian daya normal, fast charging, biaya penggantian baterai, degradasi kapasitas baterai, serta berbagai batasan operasional.
-
-### 2. Identitas dan Pembagian Tugas
-
-| Komponen | Keterangan |
+| Nama | NIM |
 |---|---|
-| Data Tahap 1 | Matriks_Penugasan |
-| Data Tahap 2 | Data_4 |
-| Skenario Eksperimen Bagian B | Skenario 2 |
-| Tema Skenario | Lonjakan tarif listrik dan harga suku cadang |
-| Metode Optimasi | Integer Linear Programming (ILP) |
+| Gatari Dwi Panefi | 23031554110 |
+| Danisa Ariatna Putri | 23031554048 |
+| Thea Bayu Revalina | 23031554035 |
 
-Skenario eksperimen tersebut digunakan sebagai dasar analisis pada Tahap 1B dan Tahap 2B.
+**Dosen Pengampu:** Dr. Belgis Ainatul Iza, S.Si., M.Mat. dan Moh. Khoridatul Huda, S.Pd., M.Si., Ph.D.
 
-### 3. Tujuan Proyek
+## Deskripsi Proyek
 
-Tujuan dari proyek ini adalah:
+Proyek ini terdiri atas dua tahap optimasi:
 
-- Menentukan strategi pengisian daya baterai kendaraan listrik yang optimal.
-- Menentukan keputusan penggantian baterai berdasarkan kondisi degradasi kapasitas.
-- Meminimalkan total biaya pengisian daya dan penggantian baterai.
-- Mempertahankan kapasitas baterai agar tidak berada di bawah batas minimum.
-- Menganalisis pengaruh lonjakan tarif listrik dan harga suku cadang terhadap hasil optimasi.
-- Membandingkan hasil optimasi pada kondisi dasar dan kondisi eksperimen.
+1. **Tahap 1 (penugasan armada):** memasangkan 4 baterai ke 4 rute pengiriman dengan biaya operasional minimum.
+2. **Tahap 2 (Integer Linear Programming):** menentukan waktu penggantian Baterai 4 dan mode pengisian (normal atau fast charging) selama 150 siklus.
 
-### 4. Metode Optimasi
+## Skenario
 
-Metode yang digunakan adalah **Integer Linear Programming (ILP)**. Model ini menggabungkan variabel keputusan biner dan variabel kontinu untuk menentukan strategi operasional baterai.
+| Parameter | A (normal) | B (Skenario 2) |
+|---|---|---|
+| Biaya penugasan Rute C dan D | Sesuai data | Naik 25% |
+| Biaya fast charging, siklus > 80 | Sesuai data | Naik 40% |
+| Biaya penggantian baterai, siklus > 80 | Sesuai data | Naik 20% |
 
-Komponen utama model meliputi:
+## Batasan Model Tahap 2
 
-| Komponen | Keterangan |
-|---|---|
-| Fungsi tujuan | Meminimalkan total biaya operasional |
-| Variabel penggantian | Menentukan siklus penggantian baterai |
-| Variabel pengisian | Menentukan penggunaan fast charging |
-| Variabel kapasitas | Merepresentasikan kapasitas baterai setiap siklus |
-| Degradasi baterai | Memperhitungkan penurunan kapasitas baterai |
-| Batas kapasitas minimum | 70% |
-| Maksimum penggantian | 2 kali |
-| Batas fast charging | Maksimal 40% dari jumlah siklus |
-| Solver | CBC melalui PuLP |
+- Kapasitas baterai minimal 70%.
+- Penggantian baterai maksimal 2 kali.
+- Fast charging maksimal 40% dari total siklus (60 siklus).
+- Setiap fast charging menambah degradasi 0,15%.
+- Kapasitas kembali tepat 100% saat baterai diganti.
 
-### 5. Skenario Eksperimen
+## Hasil Utama
 
-Eksperimen dilakukan dengan membandingkan dua kondisi:
+Biaya dalam ribu rupiah.
 
-**Skenario A: Kondisi Dasar**
+| Indikator | A (normal) | B (Skenario 2) |
+|---|---|---|
+| Total biaya Tahap 1 | 750,00 | 863,75 |
+| Total biaya Tahap 2 | 7.780,94 | 7.829,05 |
+| Siklus penggantian | 75 | 75 |
+| Fast charging pada siklus ≤ 80 | 19 | 60 |
+| Fast charging pada siklus > 80 | 41 | 0 |
+| Kapasitas minimum | 70,12% | 73,70% |
 
-Menggunakan parameter biaya awal yang tersedia dalam dataset `Data_4`, meliputi biaya normal charging, fast charging, dan penggantian baterai.
+- Tahap 1 memiliki 4 solusi optimal dengan biaya yang sama, baik pada kondisi A maupun B.
+- Tanpa penjadwalan ulang, Skenario 2 menaikkan biaya Tahap 2 sebesar 524,70. Dengan optimasi ulang, kenaikannya hanya 48,11.
 
-**Skenario B: Lonjakan Tarif Listrik dan Harga Suku Cadang**
-
-Menerapkan penyesuaian biaya untuk merepresentasikan kondisi kenaikan tarif listrik dan harga suku cadang. Perubahan parameter biaya digunakan untuk menganalisis dampaknya terhadap keputusan pengisian daya, penggantian baterai, dan total biaya operasional.
-
-Dalam implementasi kode saat ini, penyesuaian biaya dilakukan dengan parameter kenaikan biaya fast charging sebesar 40% dan biaya penggantian baterai sebesar 20% pada siklus setelah siklus ke-80. Nilai tersebut merupakan parameter eksperimen dalam implementasi model dan perlu disesuaikan apabila terdapat ketentuan persentase resmi dari dosen.
-
-### 6. Struktur Repository
+## Struktur Repository
 
 ```text
 UAS-Optimasi/
-│
-├── Dataset_Optimasi_EV.xlsx
-│
-├── uas_kelompok12.ipynb
-│
-├── grafik_kapasitas.png
-│
-├── grafik_sensitivitas.png
-│
+├── Dataset_Optimasi_EV.xlsx   # Dataset (Matriks_Penugasan, Data_1 s.d. Data_4)
+├── uas_kelompok12.ipynb       # Model, verifikasi, dan analisis sensitivitas
+├── grafik_kapasitas.png       # Profil kapasitas baterai
+├── grafik_sensitivitas.png    # Biaya terhadap siklus penggantian
 └── README.md
 ```
 
-**Keterangan file:**
+Kelompok 12 memakai sheet `Matriks_Penugasan` untuk Tahap 1 dan `Data_4` untuk Tahap 2.
 
-- `Dataset_Optimasi_EV.xlsx`: Dataset sumber yang digunakan dalam proses optimasi, termasuk data `Data_4`.
-- `uas_kelompok12.ipynb`: Notebook Python yang berisi proses pengolahan data, pembentukan model ILP, penyelesaian optimasi, dan evaluasi hasil.
-- `grafik_kapasitas.png`: Visualisasi perubahan kapasitas baterai selama siklus penggunaan.
-- `grafik_sensitivitas.png`: Visualisasi hasil analisis sensitivitas.
-- `README.md`: Dokumentasi proyek.
+## Cara Menjalankan
 
-### 7. Teknologi dan Library
-
-Proyek ini menggunakan beberapa teknologi dan pustaka Python berikut:
-
-| Teknologi / Library | Fungsi |
-|---|---|
-| Python | Bahasa pemrograman utama |
-| Jupyter Notebook | Lingkungan pengembangan dan eksekusi program |
-| NumPy | Operasi numerik |
-| Pandas | Pengolahan dan analisis data |
-| PuLP | Pemodelan Integer Linear Programming |
-| CBC Solver | Penyelesaian model optimasi |
-| Matplotlib | Visualisasi hasil optimasi |
-| SciPy | Mendukung perhitungan dan analisis |
-| OpenPyXL | Membaca file Excel |
-
-### 8. Instalasi dan Cara Menjalankan
-
-**Persyaratan:**
-- Python 3.10 atau lebih baru.
-- Visual Studio Code atau Jupyter Notebook.
-- Dataset `Dataset_Optimasi_EV.xlsx`.
-
-**Langkah 1. Clone repository**
+Membutuhkan Python 3.10 atau lebih baru.
 
 ```bash
 git clone https://github.com/nyxrtea/UAS-Optimasi.git
-```
-
-**Langkah 2. Masuk ke direktori proyek**
-
-```bash
 cd UAS-Optimasi
+pip install numpy pandas scipy matplotlib openpyxl pulp==2.9.0 notebook
+jupyter notebook uas_kelompok12.ipynb
 ```
 
-**Langkah 3. Instal library yang diperlukan**
+Pilih **Restart & Run All**. Proses penyelesaian ILP dapat memakan waktu beberapa menit, tergantung perangkat.
 
-```bash
-pip install numpy pandas pulp==2.9.0 matplotlib scipy openpyxl
-```
+## Metode dan Verifikasi
 
-**Langkah 4. Jalankan Jupyter Notebook**
-
-```bash
-jupyter notebook
-```
-
-**Langkah 5. Jalankan program**
-
-Buka file `uas_kelompok12.ipynb`, kemudian jalankan setiap cell secara berurutan.
-
-Pastikan file dataset berada pada direktori yang sama dengan notebook dan nama sheet yang digunakan sesuai dengan `Data_4`.
-
-### 9. Hasil yang Diharapkan
-
-Melalui proses optimasi, proyek ini menghasilkan:
-
-- Keputusan penggunaan normal charging dan fast charging.
-- Jadwal penggantian baterai yang optimal.
-- Informasi kapasitas baterai pada setiap siklus.
-- Total biaya pengisian daya.
-- Total biaya penggantian baterai.
-- Total biaya operasional minimum.
-- Perbandingan hasil antara kondisi dasar dan skenario eksperimen.
-- Grafik kapasitas baterai dan analisis sensitivitas.
+- **Tahap 1:** `linear_sum_assignment` (SciPy), diperiksa dengan langkah metode Hungarian dan enumerasi 24 permutasi.
+- **Tahap 2:** PuLP dengan solver CBC, diperiksa dengan metode eksak berbasis enumerasi dan simulasi ulang kapasitas.
+- **Sensitivitas:** dekomposisi dampak harga, waktu penggantian, dan kuota fast charging.
 
 ---
 
